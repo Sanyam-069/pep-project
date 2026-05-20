@@ -1,0 +1,9 @@
+# Ignore git repositories and OS metadata files
+.git
+.gitignore
+.DS_Store
+Thumbs.db
+
+# Ignore Docker files themselves in the final image
+Dockerfile
+.dockerignore

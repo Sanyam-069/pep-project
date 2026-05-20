@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  cinebook-pro:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cinebook_pro_container
+    ports:
+      - "8080:80" # Maps port 8080 on your computer to port 80 inside the container
+    restart: unless-stopped
