@@ -355,15 +355,15 @@ const MovieModule = (function () {
         },
         {
             id: 'MOV002',
-            name: 'Fighter',
-            language: 'Hindi',
-            genre: 'Action',
+            name: 'Elemental',
+            language: 'English',
+            genre: 'Animation',
             poster: 'https://image.tmdb.org/t/p/w500/4Y1WNkd88JXmGfhtWR7dmDAo1T2.jpg',
             shows: ['11:00 AM', '3:30 PM', '8:00 PM'],
-            duration: '150 min',
-            rating: '7.8',
-            synopsis: 'Top IAF aviators come together in the face of imminent danger to form Air Dragons. Fighter unfolds their camaraderie, brotherhood and battles.',
-            cast: 'Hrithik Roshan, Deepika Padukone, Anil Kapoor, Karan Singh Grover'
+            duration: '101 min',
+            rating: '7.7',
+            synopsis: 'In a city where fire, water, land and air residents live together, a fiery young woman and a go-with-the-flow guy discover how much they have in common.',
+            cast: 'Leah Lewis, Mamoudou Athie, Ronnie del Carmen, Shila Ommi'
         },
         {
             id: 'MOV003',
@@ -379,15 +379,15 @@ const MovieModule = (function () {
         },
         {
             id: 'MOV004',
-            name: 'Laapataa Ladies',
-            language: 'Hindi',
-            genre: 'Drama',
+            name: 'Officer Black Belt',
+            language: 'Korean',
+            genre: 'Action',
             poster: 'https://image.tmdb.org/t/p/w500/pWOiCearczq7zmWo4ASbUIF6HYS.jpg',
             shows: ['1:45 PM', '5:50 PM', '9:15 PM'],
-            duration: '122 min',
-            rating: '8.0',
-            synopsis: 'The misadventures of two young brides who get lost from the same train, leading to a series of chaotic and heartwarming events.',
-            cast: 'Nitanshi Goel, Pratibha Ranta, Sparsh Shrivastav, Chhaya Kadam'
+            duration: '109 min',
+            rating: '7.4',
+            synopsis: 'A talented martial artist who can\'t walk past a person in need unites with a probation officer to fight and prevent crime as a martial arts officer.',
+            cast: 'Kim Woo-bin, Kim Sung-kyun, Lee Hae-young, Kim Yul-ho'
         },
         {
             id: 'MOV005',
@@ -403,39 +403,39 @@ const MovieModule = (function () {
         },
         {
             id: 'MOV006',
-            name: 'Shaitaan',
-            language: 'Hindi',
-            genre: 'Horror',
+            name: 'Beautiful Wedding',
+            language: 'English',
+            genre: 'Comedy',
             poster: 'https://image.tmdb.org/t/p/w500/cmeYlRD628KrijyY7thzwlV2KPT.jpg',
             shows: ['12:00 PM', '4:00 PM', '7:45 PM'],
-            duration: '132 min',
-            rating: '7.9',
-            synopsis: "A family's weekend retreat turns into a nightmare when an uninvited guest uses black magic to take control of their daughter's mind.",
-            cast: 'Ajay Devgn, R. Madhavan, Jyotika, Janki Bodiwala'
+            duration: '95 min',
+            rating: '6.2',
+            synopsis: 'Abby and Travis wake after a crazy night in Vegas as accidental newlyweds! With the mob on their heels, they flee to Mexico for a wild, weird honeymoon.',
+            cast: 'Dylan Sprouse, Virginia Gardner, Rob Estes, Libe Barer'
         },
         {
             id: 'MOV007',
-            name: 'Crew',
-            language: 'Hindi',
-            genre: 'Comedy',
+            name: 'No Way Up',
+            language: 'English',
+            genre: 'Action',
             poster: 'https://image.tmdb.org/t/p/w500/hu40Uxp9WtpL34jv3zyWLb5zEVY.jpg',
             shows: ['1:15 PM', '5:00 PM', '8:45 PM'],
-            duration: '124 min',
-            rating: '7.4',
-            synopsis: 'Three hard-working cabin crew members of a bankrupt airline get caught in a web of lies and smuggling after making a shocking discovery.',
-            cast: 'Tabu, Kareena Kapoor Khan, Kriti Sanon, Diljit Dosanjh'
+            duration: '90 min',
+            rating: '6.3',
+            synopsis: 'Characters from different backgrounds are thrown together when their plane crashes into the Pacific Ocean, leading to a nightmare fight for survival.',
+            cast: 'Phyllis Logan, Colm Meaney, Will Attenborough, James Carroll Jordan'
         },
         {
             id: 'MOV008',
-            name: 'Maidaan',
-            language: 'Hindi',
-            genre: 'Sport',
+            name: 'TMNT: Mutant Mayhem',
+            language: 'English',
+            genre: 'Animation',
             poster: 'https://image.tmdb.org/t/p/w500/gyh0eECE2IqrW8GWl3KoHBfc45j.jpg',
             shows: ['10:15 AM', '3:00 PM', '7:15 PM'],
-            duration: '181 min',
-            rating: '8.3',
-            synopsis: 'The story of the golden era of Indian football (1952-1962), led by the visionary coach Syed Abdul Rahim who put India on the global map.',
-            cast: 'Ajay Devgn, Priyamani, Gajraj Rao, Devyansh Tripathi'
+            duration: '99 min',
+            rating: '7.2',
+            synopsis: 'The Turtle brothers set out to win the hearts of New Yorkers and be accepted as normal teenagers through acts of heroism alongside April O\'Neil.',
+            cast: 'Micah Abbey, Shamon Brown Jr., Nicolas Cantu, Brady Noon, Jackie Chan'
         }
     ];
 
@@ -2181,7 +2181,7 @@ class DSADemonstration {
         console.log('Pushing bookings onto stack:');
         bookingStack.push({ id: 'BK001', movie: 'Dune' });
         console.log('  Pushed: BK001');
-        bookingStack.push({ id: 'BK002', movie: 'Fighter' });
+        bookingStack.push({ id: 'BK002', movie: 'Elemental' });
         console.log('  Pushed: BK002');
         bookingStack.push({ id: 'BK003', movie: 'Kung Fu Panda' });
         console.log('  Pushed: BK003');
