@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 
@@ -67,6 +66,18 @@
                         <i class="fas fa-search"></i>
                         <input type="text" id="searchMovies" placeholder="Search by movie, language, genre...">
                     </div>
+                </div>
+
+                <!-- Category Filter Bar -->
+                <div class="category-filter-bar" id="categoryFilterBar">
+                    <button class="filter-btn active" data-filter="all">All Movies</button>
+                    <button class="filter-btn" data-filter="Action">Action</button>
+                    <button class="filter-btn" data-filter="Drama">Drama</button>
+                    <button class="filter-btn" data-filter="Sci-Fi">Sci-Fi</button>
+                    <button class="filter-btn" data-filter="Comedy">Comedy</button>
+                    <button class="filter-btn" data-filter="Horror">Horror</button>
+                    <button class="filter-btn" data-filter="Animation">Animation</button>
+                    <button class="filter-btn" data-filter="Sport">Sport</button>
                 </div>
 
                 <div class="movies-grid" id="moviesContainer">
@@ -322,315 +333,58 @@
         </main>
     </div>
 
-    <script src="script.js"></script>
-</body>
-
-=======
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineBook Pro | Premium Movie Ticket Booking</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <!-- jsPDF for PDF generation -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <!-- html2canvas for PDF generation -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-</head>
-
-<body>
-    <!-- Toast Notification Container -->
-    <div id="toast" class="toast">
-        <i class="fas fa-check-circle"></i>
-        <span id="toastMessage">Your seat has been successfully booked!</span>
+    <!-- Movie Details Modal -->
+    <div id="movieDetailsModal" class="modal hidden">
+        <div class="modal-content glass animate-scale">
+            <span class="close-modal-btn" id="closeModalBtn">&times;</span>
+            <div class="modal-body-layout">
+                <div class="modal-poster-area">
+                    <img id="modalMoviePoster" src="" alt="Movie Poster">
+                    <div class="modal-play-trailer" id="modalPlayTrailerBtn">
+                        <i class="fas fa-play"></i> Watch Trailer
+                    </div>
+                </div>
+                <div class="modal-info-area">
+                    <h2 id="modalMovieTitle"></h2>
+                    <div class="modal-movie-meta">
+                        <span id="modalMovieRating"></span>
+                        <span class="sep">•</span>
+                        <span id="modalMovieDuration"></span>
+                        <span class="sep">•</span>
+                        <span id="modalMovieLanguage"></span>
+                        <span class="sep">•</span>
+                        <span id="modalMovieGenre"></span>
+                    </div>
+                    <h3>Synopsis</h3>
+                    <p id="modalMovieSynopsis"></p>
+                    <h3>Cast</h3>
+                    <p id="modalMovieCast"></p>
+                    
+                    <div class="modal-booking-actions">
+                        <h3>Select Show Time</h3>
+                        <div class="modal-showtimes" id="modalShowtimesContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- Main Application Container -->
-    <div class="app">
-        <!-- Header with Location Module -->
-        <header class="header">
-            <div class="logo">
-                <i class="fas fa-film"></i>
-                <h1>CineBook<span>Pro</span></h1>
+    <!-- Trailer Video Modal Overlay -->
+    <div id="trailerModal" class="modal-trailer hidden">
+        <div class="modal-trailer-content glass">
+            <span class="close-trailer-btn" id="closeTrailerBtn">&times;</span>
+            <div class="video-container">
+                <!-- Fallback interactive preview -->
+                <div class="mock-video-player" id="mockVideoPlayer">
+                    <i class="fas fa-play-circle fa-5x"></i>
+                    <p>Playing Trailer Preview...</p>
+                    <span id="trailerCountdown">10</span>s remaining
+                </div>
             </div>
-
-            <div class="header-controls">
-                <div class="location-module">
-                    <div class="location-display" id="locationDisplay">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span id="cityName">Detecting location...</span>
-                    </div>
-
-                    <div class="location-dropdown hidden" id="locationDropdown">
-                        <select id="citySelect" class="city-select">
-                            <!-- Cities will be populated via JS -->
-                        </select>
-                        <button class="btn-primary" id="confirmCityBtn">Confirm</button>
-                    </div>
-
-                    <button class="btn-detect" id="detectLocationBtn">
-                        <i class="fas fa-satellite-dish"></i> Detect
-                    </button>
-                </div>
-
-                <!-- Admin Portal Button -->
-                <button class="btn-admin" id="adminPortalBtn">
-                    <i class="fas fa-lock"></i> Admin
-                </button>
-            </div>
-        </header>
-
-        <!-- Main Content Area -->
-        <main class="main-content">
-            <!-- Movie Selection Section -->
-            <section id="movieSection" class="movie-section">
-                <div class="section-header">
-                    <h2><i class="fas fa-ticket-alt"></i> Now Showing</h2>
-                    <div class="search-box">
-                        <i class="fas fa-search"></i>
-                        <input type="text" id="searchMovies" placeholder="Search by movie, language, genre...">
-                    </div>
-                </div>
-
-                <div class="movies-grid" id="moviesContainer">
-                    <!-- Movies will be dynamically rendered here -->
-                </div>
-            </section>
-
-            <!-- Booking Section (Hidden by default) -->
-            <section id="bookingSection" class="booking-section hidden">
-                <!-- Movie Info Bar -->
-                <div class="movie-info-bar">
-                    <div class="movie-info">
-                        <h2 id="selectedMovieName"></h2>
-                        <div class="movie-meta">
-                            <span id="selectedMovieLanguage"></span>
-                            <span class="separator">•</span>
-                            <span id="selectedMovieGenre"></span>
-                            <span class="separator">•</span>
-                            <span id="selectedShowTime"></span>
-                        </div>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="btn-back" id="backToMoviesBtn">
-                            <i class="fas fa-arrow-left"></i> Back to Movies
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Seat Layout Section -->
-                <div class="seat-layout-section">
-                    <h3><i class="fas fa-couch"></i> Select Your Seats</h3>
-
-                    <!-- Screen Indicator -->
-                    <div class="screen-indicator">
-                        <div class="screen">SCREEN</div>
-                    </div>
-
-                    <!-- Seat Grid -->
-                    <div class="seat-grid" id="seatGrid">
-                        <!-- 10x10 grid will be generated dynamically -->
-                    </div>
-
-                    <!-- Seat Legend -->
-                    <div class="seat-legend">
-                        <div class="legend-item">
-                            <div class="seat-sample available"></div>
-                            <span>Available</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="seat-sample selected"></div>
-                            <span>Selected</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="seat-sample booked"></div>
-                            <span>Booked</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Payment Module -->
-                <div class="payment-module">
-                    <div class="booking-summary">
-                        <div class="summary-item">
-                            <span>Selected Seats:</span>
-                            <strong id="selectedSeatsCount">0</strong>
-                        </div>
-                        <div class="summary-item">
-                            <span>Price per Seat:</span>
-                            <strong>₹199</strong>
-                        </div>
-                        <div class="summary-item total">
-                            <span>Total Amount:</span>
-                            <strong>₹<span id="totalAmount">0</span></strong>
-                        </div>
-                    </div>
-
-                    <div class="payment-flow">
-                        <label class="checkbox-container">
-                            <input type="checkbox" id="proceedToPayCheckbox">
-                            <span class="checkmark"></span>
-                            <span class="checkbox-text">I confirm to proceed with payment</span>
-                        </label>
-
-                        <button class="btn-book" id="bookNowBtn" disabled>
-                            <i class="fas fa-lock"></i> Book Now
-                        </button>
-                    </div>
-
-                    <!-- User Details Form -->
-                    <div id="userForm" class="user-form hidden">
-                        <h4><i class="fas fa-user"></i> Enter Your Details</h4>
-                        <div class="form-group">
-                            <input type="text" id="fullName" placeholder="Full Name" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="email" placeholder="Email Address" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <input type="tel" id="phone" placeholder="10-digit Mobile Number" class="form-input">
-                        </div>
-                        <div id="formError" class="error-message"></div>
-                        <button class="btn-primary btn-block" id="confirmBookingBtn">
-                            <i class="fas fa-check-circle"></i> Confirm Booking
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Booking Slip Container -->
-                <div id="bookingSlipContainer" class="booking-slip-container hidden"></div>
-            </section>
-
-            <!-- Admin Portal Section (Hidden by default) -->
-            <section id="adminSection" class="admin-section hidden">
-                <div class="admin-header">
-                    <h2><i class="fas fa-shield-alt"></i> Admin Portal</h2>
-                    <button class="btn-back" id="backFromAdminBtn">
-                        <i class="fas fa-arrow-left"></i> Back to Movies
-                    </button>
-                </div>
-
-                <!-- Admin Login Form -->
-                <div id="adminLoginForm" class="admin-login-form">
-                    <div class="admin-login-box">
-                        <i class="fas fa-user-shield fa-3x"></i>
-                        <h3>Admin Access Only</h3>
-                        <p>Enter your credentials to continue</p>
-
-                        <div class="form-group">
-                            <div class="input-with-icon">
-                                <i class="fas fa-user"></i>
-                                <input type="text" id="adminUsername" placeholder="Username" class="form-input">
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <div class="input-with-icon">
-                                <i class="fas fa-lock"></i>
-                                <input type="password" id="adminPassword" placeholder="Password" class="form-input">
-                            </div>
-                        </div>
-
-                        <div id="adminError" class="error-message"></div>
-
-                        <button class="btn-primary btn-block" id="adminLoginBtn">
-                            <i class="fas fa-sign-in-alt"></i> Login
-                        </button>
-
-                        <div class="admin-hint">
-                            <small>Hint: admin/12345, manager/manager123, john/john@123, sarah/sarah@456</small>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Admin Dashboard (Hidden until login) -->
-                <div id="adminDashboard" class="admin-dashboard hidden">
-                    <div class="admin-stats">
-                        <div class="stat-card">
-                            <i class="fas fa-film"></i>
-                            <div class="stat-info">
-                                <span class="stat-label">Total Movies</span>
-                                <span class="stat-value" id="totalMovies">6</span>
-                            </div>
-                        </div>
-                        <div class="stat-card">
-                            <i class="fas fa-ticket-alt"></i>
-                            <div class="stat-info">
-                                <span class="stat-label">Total Bookings</span>
-                                <span class="stat-value" id="totalBookings">0</span>
-                            </div>
-                        </div>
-                        <div class="stat-card">
-                            <i class="fas fa-users"></i>
-                            <div class="stat-info">
-                                <span class="stat-label">Total Revenue</span>
-                                <span class="stat-value" id="totalRevenue">₹0</span>
-                            </div>
-                        </div>
-                        <div class="stat-card">
-                            <i class="fas fa-chair"></i>
-                            <div class="stat-info">
-                                <span class="stat-label">Seats Booked</span>
-                                <span class="stat-value" id="totalSeatsBooked">0</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="admin-filters">
-                        <h3><i class="fas fa-filter"></i> Filter Bookings</h3>
-                        <div class="filter-controls">
-                            <select id="filterMovie" class="filter-select">
-                                <option value="all">All Movies</option>
-                            </select>
-                            <select id="filterStatus" class="filter-select">
-                                <option value="all">All Status</option>
-                                <option value="confirmed">Confirmed</option>
-                                <option value="cancelled">Cancelled</option>
-                            </select>
-                            <input type="date" id="filterDate" class="filter-date">
-                            <button class="btn-primary" id="applyFiltersBtn">
-                                <i class="fas fa-search"></i> Apply Filters
-                            </button>
-                            <button class="btn-reset" id="resetFiltersBtn">
-                                <i class="fas fa-undo"></i> Reset
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="admin-bookings-list">
-                        <h3><i class="fas fa-list"></i> Booking History</h3>
-                        <div class="bookings-table-container">
-                            <table class="bookings-table">
-                                <thead>
-                                    <tr>
-                                        <th>Booking ID</th>
-                                        <th>Movie</th>
-                                        <th>Show Time</th>
-                                        <th>Customer</th>
-                                        <th>Seats</th>
-                                        <th>Amount</th>
-                                        <th>Date</th>
-                                        <th>Status</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="bookingsTableBody">
-                                    <!-- Bookings will be populated here -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
+        </div>
     </div>
 
     <script src="script.js"></script>
 </body>
 
->>>>>>> f4839cce3874e84f5b4b57660c6b188cb987ae55
 </html>
